@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixelora Studio | Modern Web Design & Digital Experiences</title>
+    
+    <!-- SEO CRITICAL: Added Meta Description -->
+    <meta name="description" content="Pixelora Studio is a modern web design agency specializing in sleek, fast, and responsive websites, UI/UX design, and brand identity development. Get a quote today.">
+    
+    <!-- SEO BEST PRACTICE: Added Canonical Link -->
+    <link rel="canonical" href="https://www.pixelorastudio.com">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        if (Object.keys(firebaseConfig).length > 0) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                const auth = getAuth(app);
+                setLogLevel('error'); // Set level for firestore logging
+
+                // Mandatory Authentication
+                if (initialAuthToken) {
+                    signInWithCustomToken(auth, initialAuthToken).catch(console.error);
+                } else {
+                    signInAnonymously(auth).catch(console.error);
+                }
+            } catch (error) {
+                console.error("Firebase Initialization Error:", error);
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for a clean, modern aesthetic and custom animations */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Very dark background */
+        }
+
+        /* Subtle hero glow effect */
+        .hero-title-glow {
+            text-shadow: 0 0 5px rgba(129, 140, 248, 0.5), 0 0 10px rgba(129, 140, 248, 0.3);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Card hover animation */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(129, 140, 248, 0.2); /* Soft accent shadow on hover */
+        }
+
+        /* Scroll-reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s cubic-bezier(0.17, 0.55, 0.55, 1), transform 0.6s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal.active:nth-child(1) { transition-delay: 0.0s; }
+        .reveal.active:nth-child(2) { transition-delay: 0.1s; }
+        .reveal.active:nth-child(3) { transition-delay: 0.2s; }
+        .reveal.active:nth-child(4) { transition-delay: 0.3s; }
+        .reveal.active:nth-child(5) { transition-delay: 0.4s; }
+        
+        /* Utility class for section dividers */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #374151, transparent);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <!-- Toast Notification Element (Confirmation for Copy Action) -->
+    <div id="copyToast" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-xl shadow-2xl opacity-0 transition-opacity duration-300 z-50">
+        Email address copied to clipboard!
+    </div>
+
+    <!-- Hidden input for reliable clipboard copying -->
+    <input type="text" id="emailToCopy" value="Pixelorastudiosofficial@gmail.com" readonly class="absolute opacity-0 pointer-events-none">
+
+    <!-- Header / Hero Section: Flex is used to center content both horizontally and vertically -->
+    <header id="home" class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+        <div class="text-center max-w-4xl w-full mx-auto space-y-8 reveal active">
+            <p class="text-lg font-medium text-indigo-400 uppercase tracking-widest">
+                Pixelora Studio
+            </p>
+            <!-- Adjusted H1 size scaling for better mobile responsiveness: text-4xl on small, up to 8xl on large screens -->
+            <h1 class="text-4xl sm:text-6xl lg:text-8xl font-extrabold leading-tight hero-title-glow">
+                Web Design & <span class="text-indigo-400">Digital</span> Experiences Agency
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto">
+                Designing the Web, Pixel by Pixel.
+            </p>
+            <a href="#about" class="inline-block px-8 py-3 mt-6 text-lg font-semibold text-white bg-indigo-600 rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                Explore Our Work
+            </a>
+        </div>
+    </header>
+
+    <div class="divider max-w-6xl mx-auto mb-16"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 p-4">
+        <!-- Inner container ensures content is centered and max-width is applied -->
+        <div class="max-w-6xl mx-auto reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">
+                About <span class="text-indigo-400">Pixelora Studio</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <p class="text-xl leading-relaxed">
+                        Pixelora Studio is a modern **web design agency** dedicated to crafting **clean, functional, and visually stunning websites** that bring brands to life. We blend creativity with strategy to deliver responsive, fast, and user-friendly websites tailored for each client’s identity.
+                    </p>
+                    <p class="text-xl leading-relaxed text-gray-400">
+                        We believe great design isn’t just about looks — it’s about creating **seamless digital experiences** that connect people and purpose. Every pixel we design serves a reason: clarity, emotion, and performance.
+                    </p>
+                </div>
+                <div class="space-y-6 p-6 bg-gray-800 rounded-xl shadow-2xl reveal">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-semibold text-indigo-400 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-9.2 13.5A7 7 0 0 0 12 22a10 10 0 0 0 0-20z"/><path d="M12 2v20"/><path d="M3.2 7h17.6"/></svg>
+                            Our Mission
+                        </h3>
+                        <p class="text-gray-300">
+                            To empower brands and individuals with beautifully crafted websites that not only look great but perform seamlessly — **driving engagement, trust, and growth.**
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-semibold text-indigo-400 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg>
+                            Our Vision
+                        </h3>
+                        <p class="text-gray-300">
+                            To become a recognized name in modern **web design**, known for transforming simple ideas into **powerful digital identities** — pixel by pixel.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto my-16"></div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 p-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">
+                Our Core <span class="text-indigo-400">Services</span>
+            </h2>
+            <p class="text-center text-lg text-gray-400 mb-12 max-w-3xl mx-auto reveal">
+                We specialize in end-to-end web design, from wireframe to deployment, ensuring a comprehensive and hassle-free service.
+            </p>
+
+            <!-- Grid container is centered by its parent max-w-6xl mx-auto -->
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 reveal">
+                <!-- Service 1: Website Design & Redesign -->
+                <div class="service-card bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700">
+                    <div class="text-indigo-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Responsive Website Design</h3>
+                    <p class="text-gray-400">Modern, responsive, **mobile-first** layouts that capture attention and drive results.</p>
+                    <ul class="text-sm text-gray-500 mt-4 space-y-1 list-disc list-inside">
+                        <li>Modern Layouts</li>
+                        <li>Mobile-First Approach</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: UI/UX Design -->
+                <div class="service-card bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700">
+                    <div class="text-indigo-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/><path d="M12 17V7"/><path d="M7 12H17"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Professional UI/UX Design</h3>
+                    <p class="text-gray-400">Clean user interfaces with smooth navigation, optimized for intuitive **user journeys**.</p>
+                    <ul class="text-sm text-gray-500 mt-4 space-y-1 list-disc list-inside">
+                        <li>Intuitive User Flows</li>
+                        <li>High-Fidelity Mockups</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Website Maintenance -->
+                <div class="service-card bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700">
+                    <div class="text-indigo-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3l-2.3 2.3c-1.3 1.3-3.4 1.3-4.7 0L6.3 6.3c-1.3-1.3-1.3-3.4 0-4.7L8.6 4M9.3 17.7l2.3-2.3c1.3-1.3 3.4-1.3 4.7 0l2.3 2.3c1.3 1.3 1.3 3.4 0 4.7L15.4 20M3 13h18"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Ongoing Website Maintenance</h3>
+                    <p class="text-gray-400">Updates, optimizations & regular refreshes to keep your site fast, **secure**, and performing.</p>
+                    <ul class="text-sm text-gray-500 mt-4 space-y-1 list-disc list-inside">
+                        <li>Security Monitoring</li>
+                        <li>Performance Tuning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Landing Pages -->
+                <div class="service-card bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700 reveal">
+                    <div class="text-indigo-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M8 12h.01"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">High-Converting Landing Pages</h3>
+                    <p class="text-gray-400">Conversion-optimized single-page websites engineered to maximize your **campaign ROI**.</p>
+                    <ul class="text-sm text-gray-500 mt-4 space-y-1 list-disc list-inside">
+                        <li>A/B Testing Ready</li>
+                        <li>High Conversion Focus</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: Portfolio & Personal Sites -->
+                <div class="service-card bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700 reveal">
+                    <div class="text-indigo-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18.01"/><line x1="12" y1="12" x2="12" y2="12.01"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Portfolio Websites for Creatives</h3>
+                    <p class="text-gray-400">Custom, dynamic websites for creators and professionals to **showcase their work** beautifully.</p>
+                    <ul class="text-sm text-gray-500 mt-4 space-y-1 list-disc list-inside">
+                        <li>Custom Galleries</li>
+                        <li>Brand Storytelling</li>
+                    </ul>
+                </div>
+
+                <!-- Call to Action Card (UPDATED) -->
+                <div class="service-card bg-indigo-600/20 p-8 rounded-xl shadow-2xl flex flex-col justify-center border border-indigo-600/50 reveal">
+                    <h3 class="text-3xl font-bold text-indigo-300 mb-4">Ready to Start?</h3>
+                    <p class="text-indigo-200 mb-4">
+                        Let's turn your vision into a digital masterpiece, pixel by pixel.
+                    </p>
+                    <p id="contact-email" class="text-xl font-medium text-white mb-6">
+                        Pixelorastudiosofficial@gmail.com
+                    </p>
+                    <!-- Button now calls the copy function to avoid mailto: errors -->
+                    <a href="#" onclick="copyEmailToClipboard(); return false;" class="inline-block px-6 py-3 text-lg font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition duration-300 text-center">
+                        Copy Email & Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider max-w-6xl mx-auto my-16"></div>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 md:py-24 p-4">
+        <div class="max-w-6xl mx-auto reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                Why Choose <span class="text-indigo-400">Pixelora</span>
+            </h2>
+            <div class="grid md:grid-cols-5 gap-6 text-center">
+                
+                <div class="reveal bg-gray-800 p-6 rounded-xl space-y-3 border border-gray-700">
+                    <div class="text-indigo-400 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <p class="font-semibold text-lg">Sleek & Modern Designs</p>
+                    <p class="text-gray-400 text-sm">Always responsive and future-proof.</p>
+                </div>
+                
+                <div class="reveal bg-gray-800 p-6 rounded-xl space-y-3 border border-gray-700">
+                    <div class="text-indigo-400 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <p class="font-semibold text-lg">Fast-Loading Speed</p>
+                    <p class="text-gray-400 text-sm">Optimized for performance and SEO.</p>
+                </div>
+                
+                <div class="reveal bg-gray-800 p-6 rounded-xl space-y-3 border border-gray-700">
+                    <div class="text-indigo-400 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <p class="font-semibold text-lg">Brand Tailored</p>
+                    <p class="text-gray-400 text-sm">Designs reflect your unique identity.</p>
+                </div>
+                
+                <div class="reveal bg-gray-800 p-6 rounded-xl space-y-3 border border-gray-700">
+                    <div class="text-indigo-400 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                    </div>
+                    <p class="font-semibold text-lg">Professional Results</p>
+                    <p class="text-gray-400 text-sm">Affordable quality without compromise.</p>
+                </div>
+
+                <div class="reveal bg-gray-800 p-6 rounded-xl space-y-3 border border-gray-700">
+                    <div class="text-indigo-400 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                    </div>
+                    <p class="font-semibold text-lg">Built with Passion</p>
+                    <p class="text-gray-400 text-sm">Precision and dedication in every line of code.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-20 py-10 p-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h4 class="text-3xl font-bold text-indigo-400 mb-3">Pixelora Studio</h4>
+            <p class="text-gray-400 mb-6">Designing the Web, Pixel by Pixel.</p>
+            
+            <!-- Social Media Icons -->
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://www.instagram.com/pixelora.studios?igsh=YjNwcXVsenc2cHRp" target="_blank" aria-label="Pixelora Studio Instagram" class="text-gray-400 hover:text-indigo-400 transition duration-300">
+                    <!-- Instagram Icon SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="flex justify-center space-x-6 text-gray-500 text-sm">
+                <a href="#about" class="hover:text-indigo-400 transition duration-300">About</a>
+                <a href="#services" class="hover:text-indigo-400 transition duration-300">Services</a>
+                <a href="#" class="hover:text-indigo-400 transition duration-300">Contact</a>
+            </div>
+            <p class="mt-8 text-gray-600 text-sm">&copy; 2025 Pixelora Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Scroll Reveal Animation and Copy Functionality -->
+    <script>
+        /**
+         * Function to copy the email address to the clipboard.
+         * Uses document.execCommand('copy') for better compatibility within iframes/sandboxes.
+         */
+        function copyEmailToClipboard() {
+            const emailInput = document.getElementById('emailToCopy');
+            const copyToast = document.getElementById('copyToast');
+
+            // Select the text field
+            emailInput.select();
+            emailInput.setSelectionRange(0, 99999); // For mobile devices
+
+            try {
+                // Copy the text inside the text field
+                document.execCommand('copy');
+                
+                // Show toast notification
+                copyToast.classList.add('opacity-100');
+                setTimeout(() => {
+                    copyToast.classList.remove('opacity-100');
+                }, 3000);
+
+            } catch (err) {
+                console.error('Failed to copy text:', err);
+                // Fallback action: if copy fails, temporarily display message on button
+                const button = document.querySelector('.service-card a[onclick]');
+                if (button) {
+                    const originalText = button.textContent;
+                    button.textContent = 'Copy Failed. Please copy the email manually.';
+                    setTimeout(() => {
+                         button.textContent = originalText;
+                    }, 5000);
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+
+            // Set up Intersection Observer options
+            const observerOptions = {
+                root: null, // relative to the viewport
+                rootMargin: '0px',
+                threshold: 0.2 // trigger when 20% of element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Element is visible, add the active class
+                        entry.target.classList.add('active');
+                        // Stop observing once it's active
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Apply observer to all reveal elements (except the hero which is already active)
+            revealElements.forEach(el => {
+                if (!el.classList.contains('active')) {
+                    observer.observe(el);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
